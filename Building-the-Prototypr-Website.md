@@ -1,5 +1,3 @@
-# Building the Prototypr Website
-
 The Prototypr website is being rebuilt to prioritise **internationalisation**, **localisation** and **accessibility**. We're starting with a clean slate on a new next.js project, and this section documents each step of the building process.
 
 ![Screenshot of Prototypr.io homepage](https://open.prototypr.io/homepage.png)
