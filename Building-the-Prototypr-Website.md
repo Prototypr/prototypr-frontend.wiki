@@ -2,7 +2,7 @@
 
 The Prototypr website is being rebuilt to prioritise **internationalisation**, **localisation** and **accessibility**. We're starting with a clean slate on a new next.js project, and this section documents each step of the building process.
 
-![Screenshot of Prototypr.io homepage](/homepage.png)
+![Screenshot of Prototypr.io homepage](https://open.prototypr.io/homepage.png)
 
 The website (or front-end) is the part of the app people will visit with a web browser. It's built with [NextJS](https://nextjs.org/), reading data from a [headless CMS backend: Strapi](./back-end). To begin, we start from a NextJS Starter boilerplate: 
 
@@ -12,7 +12,7 @@ Rather than reinventing the wheel, we're starting from the [NextJS Strapi boiler
 
 * [Tailwind CSS](https://tailwindcss.com/) 
 * [Progressive rendering](https://nextjs.org/docs/basic-features/pages#server-side-rendering) set up on pages
-* `/lib` folder with GraphQL examples of reading data from [Strapi backend](/back-end)
+* `/lib` folder with GraphQL examples of reading data from [Strapi backend](https://open.prototypr.io/back-end)
 
 ## Getting started
 
@@ -42,7 +42,7 @@ After running the app, you'll see there's an issue with the graphQL queries as t
 * the `where` input is no longer valid - it is replaced with a `filter` operator. 
 * the data from Prototypr has a different structure to the [dummy strapi project provided by vercel](https://github.com/strapi/strapi-template-next-example)
 
-You can see the queries that come with the Next boilerplate inside `lib/api.js`. Now we need to update them. To do so, make sure you have some posts data in the backend (see [how we set up the backend](/engineering/strapi)), and then build the new query in the Strapi GraphQL playground (this comes with the Strapi graphQL plugin) at `http://localhost:1337/graphql`. 
+You can see the queries that come with the Next boilerplate inside `lib/api.js`. Now we need to update them. To do so, make sure you have some posts data in the backend (see [how we set up the backend](https://open.prototypr.io/engineering/strapi)), and then build the new query in the Strapi GraphQL playground (this comes with the Strapi graphQL plugin) at `http://localhost:1337/graphql`. 
 
 ## Homepage Query
 
@@ -80,11 +80,11 @@ Variables:
   "where": {"status":{"eq":"publish"}}
 }
 ```
-![graphQl Query](/graphql.png)
+![graphQl Query](https://open.prototypr.io/graphql.png)
 
 After changing the queries for the homepage, and updating the components (in `/components`) to use the new data, you get something that looks like this (left is the Next Boilerplate, right is with our data):
 
-![Next boilerplate with prototypr data](/strapi-content.png)
+![Next boilerplate with prototypr data](https://open.prototypr.io/strapi-content.png)
 
 ## Single Page Query
 
@@ -103,7 +103,7 @@ If you look inside `getStaticProps` of the slug page, you'll see the query we ne
 morePosts: posts(sort: "date:desc", pagination:{limit: 2}, filters: {slug:{not:{eq:$slug}},status:{eq:$status}}) {
 ```
 
-![Screenshot of blog page showing the queries working](/blogpage.png)
+![Screenshot of blog page showing the queries working](https://open.prototypr.io/blogpage.png)
 
 ## Archive Pages
 
@@ -113,10 +113,10 @@ Instead of showing everything on one index page, the Prototypr site has differen
 
 As seen above, there are separate archive pages to show each post type separately.
 
-Our [Strapi setup](/engineering/strapi) makes this quite straightforward. Since everything is a post, each page will share a similar query, with the main part to modify being the filter.
+Our [Strapi setup](https://open.prototypr.io/engineering/strapi) makes this quite straightforward. Since everything is a post, each page will share a similar query, with the main part to modify being the filter.
 For example, add a type filter `type:{eq:"article"}` to get only articles, or `type:{eq:"tool"}` to fetch only tool posts. The outcome is a separate page for each post type:
 
-![3 Screenshots side by side, the first showing a blog archive layout, the second showing a page layout with only tools, and the third shows an individual tool page](/archives.png)
+![3 Screenshots side by side, the first showing a blog archive layout, the second showing a page layout with only tools, and the third shows an individual tool page](https://open.prototypr.io/archives.png)
 
 * The first image is `http://localhost:3000/posts`
 * The second is for the url `http://localhost:3000/toolbox` 
@@ -169,7 +169,7 @@ For Prototypr, we want to allow users to sign up with Twitter, GitHub, or Google
 Therefore, we first create a sign up/sign in page in Next: `/sign-in`, and utilize the `NextAuth.js` library for authenticating with Strapi.
 The first part is straight forward, just create the `pages/sign-in.js` file, and put in some social sign in buttons. Quick and dirty, using the Next boilerplate:
 
-![Screenshot of sign up page with social login buttons: twitter, github and google](/signin.png)
+![Screenshot of sign up page with social login buttons: twitter, github and google](https://open.prototypr.io/signin.png)
 **Code:**
 ```html
 <div className="pt-6 flex flex-col md:flex-row ">
