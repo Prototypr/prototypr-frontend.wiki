@@ -1,0 +1,1 @@
+Here you'll find the steps taken to create the Prototypr publishing platform - everything from creating the [front-end website](https://open.prototypr.io/front-end) and the [back-end content management system](https://open.prototypr.io/back-end), to deploying the app in the cloud. You'll be able to learn how to build your own, or even fork your own version of ours!
